@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.streamlit/
+logs/
+*.log
+.env
+venv/
+env/
+.agents/
+.user_uploaded/
+.system_generated/
+fiu_submission/

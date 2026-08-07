@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#0E1117" />
+  
+  <!-- Title -->
+  <text x="400" y="40" fill="#58A6FF" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Financial Risk Intelligence Platform Architecture</text>
+  
+  <!-- Styles -->
+  <style>
+    .box { fill: #1F2937; stroke: #374151; stroke-width: 2; rx: 8; }
+    .title-text { fill: #58A6FF; font-family: sans-serif; font-size: 14px; font-weight: bold; }
+    .sub-text { fill: #F3F4F6; font-family: sans-serif; font-size: 11px; }
+    .arrow { stroke: #10B981; stroke-width: 3; fill: none; marker-end: url(#arrowhead); }
+  </style>
+  
+  <!-- Markers for arrows -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#10B981" />
+    </marker>
+  </defs>
+
+  <!-- Ingestion Pipeline -->
+  <g transform="translate(50, 80)">
+    <rect width="200" height="80" class="box" />
+    <text x="100" y="30" class="title-text" text-anchor="middle">NDJSON Stream Feed</text>
+    <text x="100" y="55" class="sub-text" text-anchor="middle">HTTP Stream Ingestion (20 txs/s)</text>
+  </g>
+  
+  <path d="M 250 120 L 330 120" class="arrow" />
+
+  <g transform="translate(340, 80)">
+    <rect width="200" height="80" class="box" />
+    <text x="100" y="30" class="title-text" text-anchor="middle">Ingestion Daemon</text>
+    <text x="100" y="55" class="sub-text" text-anchor="middle">ingest.py (Producer-Consumer)</text>
+  </g>
+  
+  <path d="M 540 120 L 620 120" class="arrow" />
+
+  <g transform="translate(630, 80)">
+    <rect width="120" height="80" class="box" />
+    <text x="60" y="30" class="title-text" text-anchor="middle">SQLite DB</text>
+    <text x="60" y="55" class="sub-text" text-anchor="middle">WAL Concurrency</text>
+  </g>
+
+  <!-- Storage DB down arrow -->
+  <path d="M 690 160 L 690 230" class="arrow" />
+
+  <!-- Retrieval Layer -->
+  <g transform="translate(100, 240)">
+    <rect width="240" height="80" class="box" />
+    <text x="120" y="30" class="title-text" text-anchor="middle">NetworkX Graph Engine</text>
+    <text x="120" y="55" class="sub-text" text-anchor="middle">graph_builder.py (Heterogeneous Graph)</text>
+  </g>
+
+  <g transform="translate(460, 240)">
+    <rect width="240" height="80" class="box" />
+    <text x="120" y="30" class="title-text" text-anchor="middle">Vector Search Engine</text>
+    <text x="120" y="55" class="sub-text" text-anchor="middle">vector_retriever.py (SentenceTransformers)</text>
+  </g>
+
+  <!-- DB to Engines arrows -->
+  <path d="M 630 140 L 220 240" class="arrow" />
+  <path d="M 630 140 L 580 240" class="arrow" />
+
+  <path d="M 220 320 L 320 400" class="arrow" />
+  <path d="M 580 320 L 480 400" class="arrow" />
+
+  <!-- Agent Orchestrator -->
+  <g transform="translate(250, 410)">
+    <rect width="300" height="100" class="box" />
+    <text x="150" y="30" class="title-text" text-anchor="middle">Multi-Agent Orchestrator</text>
+    <text x="150" y="55" class="sub-text" text-anchor="middle">Planner | Graph | Vector | Risk | Entity</text>
+    <text x="150" y="75" class="sub-text" text-anchor="middle">Timeline | Memory | Explanation Agents</text>
+  </g>
+
+  <path d="M 550 460 L 620 460" class="arrow" />
+
+  <!-- Dashboard UI -->
+  <g transform="translate(630, 410)">
+    <rect width="120" height="100" class="box" />
+    <text x="60" y="40" class="title-text" text-anchor="middle">Streamlit UI</text>
+    <text x="60" y="65" class="sub-text" text-anchor="middle">app.py Dashboard</text>
+  </g>
+</svg>
